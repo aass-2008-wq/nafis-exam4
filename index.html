@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>محاكي نافس – اختبار 4</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --blue:#0b2d5c; --blue2:#0f3b78; --gold:#d6b25e;
+      --bg:#f4f7fc; --card:#fff; --muted:#6b7a90;
+      --ok:rgba(34,197,94,.12); --okb:rgba(34,197,94,.25);
+      --bad:rgba(220,38,38,.10); --badb:rgba(220,38,38,.22);
+      --sel:rgba(214,178,94,.18); --selb:rgba(214,178,94,.55);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;font-family:"Tajawal",Arial,sans-serif;background:
+      radial-gradient(900px 500px at 80% -10%, rgba(214,178,94,.22), transparent 60%),
+      radial-gradient(800px 500px at 10% 0%, rgba(15,59,120,.18), transparent 55%),
+      var(--bg); color:var(--blue);
+      min-height:100vh;
+    }
+    header{
+      background:#fff;border-bottom:1px solid rgba(0,0,0,.08);
+      position:sticky;top:0;z-index:10
+    }
+    .topbar{height:6px;background:linear-gradient(90deg,var(--gold),var(--blue2))}
+    .nav{
+      max-width:1100px;margin:auto;padding:12px 16px;
+      display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap
+    }
+    h1{margin:0;font-size:18px;font-weight:1000}
+    .btn{
+      border:0;cursor:pointer;padding:10px 12px;border-radius:12px;font-weight:1000;
+      font-family:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btnGhost{background:rgba(214,178,94,.12);border:1px solid rgba(214,178,94,.45);color:var(--blue)}
+    .btnPrimary{background:linear-gradient(135deg,var(--blue2),var(--blue));color:#fff}
+    .wrap{max-width:1100px;margin:auto;padding:16px}
+    .card{
+      background:var(--card);border:1px solid rgba(11,45,92,.10);border-radius:18px;padding:14px;margin-top:12px
+    }
+    .badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .badge{
+      display:inline-flex;gap:8px;align-items:center;padding:8px 10px;border-radius:999px;
+      background:rgba(15,59,120,.06);border:1px solid rgba(15,59,120,.12);
+      color:var(--blue);font-weight:1000
+    }
+    .muted{color:var(--muted);font-weight:900}
+    .progressWrap{margin-top:10px}
+    .progress{
+      height:10px;border-radius:999px;background:rgba(11,45,92,.10);overflow:hidden
+    }
+    .bar{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--blue2))}
+    .qTitle{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .q{margin-top:12px}
+    .opts{margin-top:10px;display:grid;gap:10px}
+    /* ✅ خيارات محكمة (iPad/Safari) */
+    .opt{
+      display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;
+      padding:12px 14px;border:1px solid rgba(11,45,92,.15);border-radius:14px;cursor:pointer;background:#fff;
+      user-select:none;-webkit-user-select:none;touch-action:manipulation;
+    }
+    .opt input{margin-top:4px;transform:scale(1.2)}
+    .opt span{
+      min-width:0;line-height:1.9;font-weight:800;color:#22324a;
+      white-space:normal;word-break:keep-all;overflow-wrap:break-word
+    }
+    .opt.selected{background:var(--sel);border-color:var(--selb)}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .result{
+      display:none;margin-top:12px;padding:12px;border-radius:14px;background:var(--ok);border:1px solid var(--okb);
+      font-weight:1000
+    }
+    .danger{background:var(--bad)!important;border-color:var(--badb)!important}
+    .locked{opacity:.7;pointer-events:none}
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="topbar"></div>
+  <div class="nav">
+    <div>
+      <h1>محاكي نافس – اختبار 4 (فهم قرائي)</h1>
+      <div class="muted" style="margin-top:4px">نص طويل + أسئلة متعددة + مؤقّت</div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn btnGhost" href="https://aass-2008-wq.github.io/lughti-nafis/">⬅ رجوع للمنصة</a>
+      <button class="btn btnPrimary" id="startBtn">بدء الاختبار</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <div class="badges">
+      <div class="badge" id="who">👤 الطالب: —</div>
+      <div class="badge" id="cls">🏫 الشعبة: —</div>
+      <div class="badge" id="timer">⏱️ الوقت: 15:00</div>
+      <div class="badge" id="answered">✅ مجاب: 0 / 15</div>
+    </div>
+
+    <div class="progressWrap">
+      <div class="muted">التقدم</div>
+      <div class="progress" aria-label="progress"><div class="bar" id="bar"></div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <strong>النص القرائي (طويل):</strong>
+    <div style="margin-top:10px;line-height:2;font-weight:800;color:#22324a">
+      في مدينةٍ صغيرةٍ اعتاد أهلها أن يجتمعوا مساء كل خميس في ساحة الحيّ، يتبادلون الأخبار ويقترحون أفكارًا
+      لتحسين حياتهم. وفي أحد الأسابيع لاحظ السكان أن حديقة الحي بدأت تفقد جمالها؛ فالزهور ذبلت، وبعض المقاعد
+      تكسّر، وتراكمت الأوراق اليابسة في الممرات. كان الأطفال يحبون اللعب هناك، لكنهم صاروا يبتعدون عنها شيئًا فشيئًا.
+      <br><br>
+      اقترح أحد المعلمين فكرة “يوم الحديقة”؛ يومٌ يجتمع فيه الطلاب وأولياء الأمور والجيران لتنظيف الحديقة وإعادة ترتيبها.
+      تردّد البعض في البداية بحجة ضيق الوقت، لكن المعلم أوضح أن العمل إذا قُسّم إلى مهام صغيرة سيصبح أسهل وأسرع،
+      وأن مشاركة الجميع ستجعل الحديقة أفضل من قبل. وبعد نقاشٍ قصير اتفقوا على الموعد، وحددوا الأدوات المطلوبة،
+      ووزّعوا الأدوار: فريق للزراعة، وفريق للنظافة، وفريق للصيانة، وفريق لتنظيم الألعاب.
+      <br><br>
+      في يوم الحديقة حضر عدد كبير من الأهالي. بدأ فريق النظافة بجمع الأوراق وترتيب الممرات، وزرع فريق الزراعة شتلات جديدة
+      وسقاها، وأصلح فريق الصيانة المقاعد المكسورة ودهّنها، بينما جهّز فريق الألعاب مساحة آمنة للأطفال. لاحظ الجميع أن العمل
+      يسير بسلاسة عندما يتعاونون ويتبادلون المساعدة. ومع نهاية اليوم بدت الحديقة أكثر جمالًا ونظامًا، وعاد الأطفال للعب
+      بسعادة. أدرك أهل الحي أن المحافظة على الممتلكات العامة مسؤولية مشتركة، وأن المبادرة والعمل الجماعي يصنعان فرقًا واضحًا.
+    </div>
+  </section>
+
+  <section class="card locked" id="examArea">
+    <div class="muted">لن تظهر الأسئلة إلا بعد الضغط على “بدء الاختبار”.</div>
+    <div id="questions"></div>
+
+    <div class="actions">
+      <button class="btn btnPrimary" id="submitBtn">تسليم الاختبار</button>
+      <button class="btn btnGhost" id="resetBtn" type="button">إعادة المحاولة</button>
+    </div>
+
+    <div class="result" id="resultBox"></div>
+  </section>
+</main>
+
+<script>
+  // بيانات الطالب من الرابط أو localStorage
+  const params = new URLSearchParams(location.search);
+  const nameFromUrl = params.get("name");
+  const clsFromUrl  = params.get("cls");
+  const saved = JSON.parse(localStorage.getItem("studentData") || "null");
+  const name = nameFromUrl || (saved && saved.name) || "—";
+  const cls  = clsFromUrl  || (saved && saved.classroom) || "—";
+  document.getElementById("who").textContent = "👤 الطالب: " + name;
+  document.getElementById("cls").textContent = "🏫 الشعبة: " + cls;
+
+  // إعدادات المحاكاة
+  const DURATION_SEC = 15 * 60; // 15 دقيقة
+  let remaining = DURATION_SEC;
+  let timerId = null;
+  let started = false;
+  let submitted = false;
+
+  const EXAM = [
+    {id:1,  skill:"فكرة",      q:"ما المشكلة التي لاحظها السكان في الحديقة؟", choices:["ازدحام المرور","فقدان الحديقة جمالها وتدهورها","انقطاع الكهرباء","إغلاق المدرسة"], ans:1},
+    {id:2,  skill:"تفاصيل",    q:"ما اسم الفكرة التي اقترحها المعلم؟", choices:["يوم المدرسة","يوم الحديقة","يوم القراءة","يوم الرياضة"], ans:1},
+    {id:3,  skill:"استنتاج",   q:"لماذا تردد بعض السكان في البداية؟", choices:["لأنهم لا يحبون الحديقة","بحجة ضيق الوقت","لعدم توفر أدوات","لأن الأطفال منعوا"], ans:1},
+    {id:4,  skill:"تفاصيل",    q:"كيف جعل المعلم العمل أسهل في رأيه؟", choices:["بإلغائه","بتقسيمه إلى مهام صغيرة","بتأجيله","بتركه لفريق واحد"], ans:1},
+    {id:5,  skill:"تفاصيل",    q:"أي فريق كان مسؤولًا عن إصلاح المقاعد ودهانها؟", choices:["فريق الزراعة","فريق الصيانة","فريق الألعاب","فريق النظافة"], ans:1},
+    {id:6,  skill:"تفاصيل",    q:"ماذا فعل فريق الزراعة؟", choices:["جمع الأوراق","زرع شتلات وسقاها","دهان المقاعد","تنظيم الألعاب"], ans:1},
+    {id:7,  skill:"استنتاج",   q:"يدل تعاون الأهالي على:", choices:["ضعف المسؤولية","أن المبادرة والعمل الجماعي يصنعان فرقًا","عدم الاهتمام بالممتلكات","الخوف من الأطفال"], ans:1},
+    {id:8,  skill:"مفردات",    q:"معنى كلمة (تراكمت) أقرب إلى:", choices:["انتشرت قليلًا","اجتمعت وكثرت","اختفت","تكسرت"], ans:1},
+    {id:9,  skill:"فهم عام",   q:"ماذا كانت نتيجة “يوم الحديقة”؟", choices:["ازدادت الفوضى","أصبحت الحديقة أجمل وأنظم","أُغلقت الحديقة","لم يحضر أحد"], ans:1},
+    {id:10, skill:"تفكير ناقد",q:"أفضل عنوان للنص:", choices:["مسؤولية مشتركة","رحلة مدرسية","قصة كتاب","يوم ممطر"], ans:0},
+    {id:11, skill:"تفاصيل",    q:"أي مما يلي كان من مهام فريق النظافة؟", choices:["جمع الأوراق وترتيب الممرات","زراعة الشتلات","دهان المقاعد","تنظيم الألعاب"], ans:0},
+    {id:12, skill:"استنتاج",   q:"لماذا عاد الأطفال للعب بسعادة؟", choices:["لأن الحديقة أصبحت آمنة وجميلة","لأن المدرسة أغلقت","لأن الجو بارد","لأن المقاعد أزيلت"], ans:0},
+    {id:13, skill:"تفاصيل",    q:"متى اعتاد أهل الحي الاجتماع؟", choices:["كل يوم","مساء كل خميس","صباح الجمعة","مرة في السنة"], ans:1},
+    {id:14, skill:"فكرة",      q:"الفكرة العامة للنص تؤكد:", choices:["العمل الفردي أفضل","المحافظة على الممتلكات العامة مسؤولية مشتركة","عدم أهمية المبادرة","عدم مشاركة الأهالي"], ans:1},
+    {id:15, skill:"استنتاج",   q:"ما السلوك الإيجابي الذي دعا إليه النص؟", choices:["الإهمال","المبادرة والتعاون لخدمة المجتمع","التأجيل","الانسحاب"], ans:1},
+  ];
+
+  const examArea = document.getElementById("examArea");
+  const questionsWrap = document.getElementById("questions");
+  const timerEl = document.getElementById("timer");
+  const answeredEl = document.getElementById("answered");
+  const bar = document.getElementById("bar");
+  const resultBox = document.getElementById("resultBox");
+
+  function fmt(sec){
+    const m = String(Math.floor(sec/60)).padStart(2,"0");
+    const s = String(sec%60).padStart(2,"0");
+    return `${m}:${s}`;
+  }
+  function updateProgress(){
+    const total = EXAM.length;
+    const answered = document.querySelectorAll('input[type="radio"]:checked').length;
+    answeredEl.textContent = `✅ مجاب: ${answered} / ${total}`;
+    const pct = Math.round((answered/total)*100);
+    bar.style.width = pct + "%";
+  }
+
+  function buildExam(){
+    questionsWrap.innerHTML = EXAM.map(item=>{
+      const opts = item.choices.map((c, idx)=>`
+        <label class="opt">
+          <input type="radio" name="q${item.id}" value="${idx}">
+          <span>${c}</span>
+        </label>
+      `).join("");
+      return `
+        <div class="card q" data-id="${item.id}" data-ans="${item.ans}">
+          <div class="qTitle">
+            <strong>س${item.id}: ${item.q}</strong>
+            <span class="muted">المهارة: ${item.skill}</span>
+          </div>
+          <div class="opts">${opts}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function start(){
+    if(started) return;
+    started = true;
+    examArea.classList.remove("locked");
+    buildExam();
+    updateProgress();
+    timerEl.textContent = "⏱️ الوقت: " + fmt(remaining);
+
+    timerId = setInterval(()=>{
+      remaining--;
+      timerEl.textContent = "⏱️ الوقت: " + fmt(remaining);
+      if(remaining <= 0){
+        clearInterval(timerId);
+        remaining = 0;
+        timerEl.textContent = "⏱️ الوقت: 00:00";
+        submit(true);
+      }
+    }, 1000);
+  }
+
+  function submit(auto=false){
+    if(submitted) return;
+    submitted = true;
+    if(timerId) clearInterval(timerId);
+
+    const qs = Array.from(document.querySelectorAll(".q[data-id]"));
+    let score = 0;
+    const total = qs.length;
+
+    qs.forEach(q=>{
+      const id = q.dataset.id;
+      const ans = q.dataset.ans;
+      const chosen = (document.querySelector(`input[name="q${id}"]:checked`) || {}).value;
+      if(String(chosen) === String(ans)) score++;
+      else q.style.outline = "3px solid rgba(220,38,38,.35)";
+    });
+
+    const percent = Math.round((score/total)*100);
+    const level =
+      percent >= 90 ? "ممتاز" :
+      percent >= 75 ? "جيد جدًا" :
+      percent >= 60 ? "جيد" : "يحتاج دعم";
+
+    resultBox.style.display = "block";
+    resultBox.classList.toggle("danger", percent < 60);
+    resultBox.textContent = (auto ? "⏰ انتهى الوقت! " : "✅ تم التسليم. ") + `النتيجة: ${score} من ${total} (${percent}٪) — المستوى: ${level}`;
+    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+
+    // قفل التعديل بعد التسليم
+    document.querySelectorAll('input[type="radio"]').forEach(i=>i.disabled=true);
+    document.getElementById("submitBtn").disabled = true;
+  }
+
+  function reset(){
+    // إعادة تهيئة كاملة
+    if(timerId) clearInterval(timerId);
+    remaining = DURATION_SEC;
+    started = false;
+    submitted = false;
+
+    examArea.classList.add("locked");
+    questionsWrap.innerHTML = "";
+    resultBox.style.display = "none";
+    bar.style.width = "0%";
+    answeredEl.textContent = "✅ مجاب: 0 / 15";
+    timerEl.textContent = "⏱️ الوقت: " + fmt(remaining);
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  document.getElementById("startBtn").addEventListener("click", start);
+
+  // تظليل المختار + تحديث التقدم
+  examArea.addEventListener("change",(e)=>{
+    if(e.target && e.target.matches('input[type="radio"]')){
+      const q = e.target.closest(".q");
+      if(!q) return;
+      q.querySelectorAll(".opt").forEach(l=>l.classList.remove("selected"));
+      e.target.closest(".opt").classList.add("selected");
+      updateProgress();
+    }
+  });
+
+  document.getElementById("submitBtn").addEventListener("click", ()=>submit(false));
+  document.getElementById("resetBtn").addEventListener("click", reset);
+
+  // عرض مؤقت قبل البدء
+  timerEl.textContent = "⏱️ الوقت: " + fmt(remaining);
+</script>
+</body>
+</html>
